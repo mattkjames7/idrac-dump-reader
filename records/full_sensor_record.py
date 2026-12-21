@@ -64,7 +64,7 @@ def full_sensor_record_body_bytes(data):
   m_lsb = value[0]
   m_msb = (value[1] >> 6) << 8
   m_raw = m_lsb | m_msb
-  out["m"] = m_raw - 512 if (m_raw & 0x200) else m_raw
+  out["m"] = m_raw - 1024 if (m_raw & 0x200) else m_raw
   out["tolerance_raw"] = value[1] & 0b00111111
 
   # 27, 28, 29 - B, Accuracy
@@ -72,7 +72,7 @@ def full_sensor_record_body_bytes(data):
   b_lsb = value[0]
   b_msb = (value[1] >> 6) << 8
   b_raw = b_lsb | b_msb
-  out["b"] = b_raw - 512 if (b_raw & 0x200) else b_raw
+  out["b"] = b_raw - 1024 if (b_raw & 0x200) else b_raw
   accuracy_ls = value[1] & 0b00111111
   value = data.next()[0]
   accuracy_ms = (value >> 4) << 6

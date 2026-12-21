@@ -431,7 +431,7 @@ def sensor_threashold_reading_masks(data, is_threshold_based):
 
 def decode_raw(raw, format_value):
 
-  negative = raw & 0b1000_000
+  negative = raw & 0b1000_0000
   if format_value == "unsigned":
     return raw
   elif format_value == "signed, 1's complement":
